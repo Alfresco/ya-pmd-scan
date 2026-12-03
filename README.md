@@ -31,3 +31,7 @@ steps:
 All parameters have default values and can be skipped.
 
 A human readable summary of the report is created as an artifact called `PMD Summary (Human Readable)`.
+
+## Release
+
+Add one of the `release/major`, `release/minor` or `release/patch` labels to a pull request before merging it. When it merges, the `Release` workflow bumps the latest tag accordingly and creates a GitHub Release with generated notes. Pull requests without a release label don't create a release. To release without a pull request, run the `Release` workflow manually and pick the release type.
