@@ -11,6 +11,7 @@ A composite GitHub Action that runs [PMD](https://pmd.github.io/) on the files a
 - `create-summary.py`: builds the human-readable summary uploaded as the `PMD Summary (Human Readable)` artifact.
 - `evaluate-status.sh`: fails the job when the new issue count is higher than the old one and `fail-on-new-issues` is `true`.
 - `.github/workflows/ci.yml`: runs pre-commit, then scans this repo with the action itself on pull requests.
+- `.github/workflows/release.yml`: on PR merge, tags and creates a GitHub Release when the PR has a `release/major`, `release/minor` or `release/patch` label. Uses the reusable release workflow from `alfresco-build-tools`.
 
 ## Development
 
