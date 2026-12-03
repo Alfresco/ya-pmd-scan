@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+
+# PMD scan outputs when running the action locally
+pmd-ruleset/
+
+# Editor/OS
+.idea/
+.vscode/
+.DS_Store
+
+# Claude Code local artifacts
+.claude

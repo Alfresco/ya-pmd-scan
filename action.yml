@@ -59,12 +59,12 @@ runs:
   using: "composite"
   steps:
     - name: Clone the full history
-      uses: actions/checkout@v5
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0
 
     - name: Download ruleset
-      uses: actions/checkout@v5
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         repository: ${{ inputs.pmd-ruleset-repo }}
         path: pmd-ruleset
@@ -107,7 +107,7 @@ runs:
           "${{ inputs.classpath-enable }}" \
           "${{ inputs.classpath-build-command }}" \
           "${{ inputs.classpath-directory-list }}"
-      if: ${{ github.event_name == 'pull_request' }}
+      if: github.event_name == 'pull_request'
       shell: bash
       env:
         PMD_VERSION: ${{ inputs.pmd-version }}
@@ -119,23 +119,23 @@ runs:
           -n "${{ env.NEW_REPORT_FILE }}" \
           -d "${{ env.FULL_DIFF_FILE }}" \
           -t $'PMD differences between ${{ env.BASELINE_REF }} and ${{ env.HEAD_REF }}\n\nNumber of PMD issues in edited files went from ${{ env.OLD_ISSUE_COUNT }} to ${{ env.NEW_ISSUE_COUNT }}'
-      if: ${{ github.event_name == 'pull_request' }}
+      if: github.event_name == 'pull_request'
       shell: bash
 
     - name: Archive PMD summary
-      uses: actions/upload-artifact@v5
-      if: ${{ github.event_name == 'pull_request' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      if: github.event_name == 'pull_request'
       with:
         name: PMD Summary (Human Readable)
         path: ${{ env.PMD_SUMMARY_FILE }}
 
     - name: Create GitHub annotations
-      uses: github/codeql-action/upload-sarif@v4
-      if: ${{ github.event_name == 'pull_request' && inputs.create-github-annotations == 'true' }}
+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      if: github.event_name == 'pull_request' && inputs.create-github-annotations == 'true'
       with:
         sarif_file: ${{ env.SARIF_REPORT_FILE }}
 
     - name: Determine whether to fail the build due to violations.
       run: ${{ github.action_path }}/evaluate-status.sh "${{ env.OLD_ISSUE_COUNT }}" "${{ env.NEW_ISSUE_COUNT }}" "${{ inputs.fail-on-new-issues }}"
-      if: ${{ github.event_name == 'pull_request' }}
+      if: github.event_name == 'pull_request'
       shell: bash
